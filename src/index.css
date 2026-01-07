@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom base styles to keep a warm, elegant feel */
+:root {
+  --bg: #fffaf0;
+  --card: #fff7ed;
+  --muted: #6b7280;
+  color-scheme: light;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply bg-[var(--bg)] text-gray-800 antialiased;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+/* subtle backdrop for sections */
+.section-card {
+  @apply bg-white/60 backdrop-blur-sm rounded-2xl p-6 md:p-10 shadow-lg;
+}
+
+/* animated cake / hero styles */
+.cake {
+  @apply text-6xl md:text-8xl leading-none select-none;
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0) }
+  50% { transform: translateY(-10px) }
+}
+
+/* subtle entrance animations */
+.fade-in-up { animation: fadeInUp 0.6s cubic-bezier(.2,.9,.2,1) both }
+@keyframes fadeInUp { from { opacity:0; transform: translateY(12px) } to { opacity:1; transform: translateY(0) } }
+
+.pop { animation: pop .45s ease both }
+@keyframes pop { 0% { transform: scale(.96); opacity:.7 } 60% { transform: scale(1.02); opacity:1 } 100% { transform: scale(1) } }
+
+.gallery-img {
+  @apply w-full h-56 object-cover rounded-lg transition-transform duration-500 ease-in-out transform;
+}
+
+/* Responsive tweaks */
+@media (min-width: 768px) {
+  .gallery-img { @apply h-64 }
+}
+
+/* Celebration balloons & confetti */
+.celebrate { position: absolute; inset: 0; pointer-events: none; overflow: visible }
+.balloon {
+  position: absolute;
+  bottom: -10%;
+  width: 44px;
+  height: 60px;
+  border-radius: 9999px;
+  transform-origin: 50% 100%;
+  box-shadow: 0 6px 18px rgba(16,24,40,0.12);
+  animation: rise 6s linear infinite;
+}
+.balloon:after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -10px;
+  width: 2px;
+  height: 22px;
+  background: rgba(0,0,0,0.08);
+}
+@keyframes rise {
+  0% { transform: translateY(0) rotate(-6deg) }
+  25% { transform: translateY(-30vh) rotate(4deg) }
+  50% { transform: translateY(-60vh) rotate(-4deg) }
+  75% { transform: translateY(-90vh) rotate(6deg) }
+  100% { transform: translateY(-120vh) rotate(-2deg) }
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 8px;
+  height: 12px;
+  opacity: 0.95;
+  transform-origin: center;
+  animation: confetti-fall 3s linear infinite;
+}
+@keyframes confetti-fall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity:1 }
+  100% { transform: translateY(120vh) rotate(720deg); opacity:0 }
+}
+
+/* Burst state: faster balloons */
+.celebrate.burst .balloon {
+  animation-duration: 2.2s !important;
+  animation-timing-function: ease-in-out !important;
+}
+
+/* make confetti pieces pop with a slight horizontal drift */
+.confetti-piece {
+  will-change: transform, opacity;
+  animation-name: confetti-fall;
+  animation-duration: 3s;
+  animation-timing-function: linear;
+}
+
+/* Gift button visuals */
+.gift-btn {
+  background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  box-shadow: 0 10px 30px rgba(16,24,40,0.12);
+  cursor: pointer;
+  transform-origin: center;
+  transition: transform 240ms cubic-bezier(.2,.9,.2,1), box-shadow 200ms;
+}
+.gift-btn:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 16px 36px rgba(16,24,40,0.16); }
+.gift-visual { display: inline-block; width: 48px; height: 34px; position: relative; margin-right: 8px }
+.gift-box { position: absolute; left: 0; right: 0; bottom: 0; height: 60%; background: #fff; border-radius: 6px; box-shadow: inset 0 -6px 12px rgba(0,0,0,0.04); }
+.gift-lid { position: absolute; left: 0; right: 0; top: -8px; height: 36%; background: #fef3c7; border-radius: 6px 6px 0 0; transform-origin: center bottom; transition: transform 420ms cubic-bezier(.2,.9,.2,1); box-shadow: 0 6px 12px rgba(0,0,0,0.08); }
+.gift-ribbon { position: absolute; left: 50%; top: -6%; width: 10px; height: 120%; background: #fb7185; transform: translateX(-50%); border-radius: 3px; }
+.gift-ribbon:before { content: ''; position: absolute; left: -40%; top: 36%; width: 180%; height: 10px; background: #fb7185; border-radius: 3px; }
+
+/* Opened state - lid pops up */
+.gift-btn.opened .gift-lid { transform: translateY(-18px) rotate(-8deg); }
+.gift-btn.opened .gift-box { transform: translateY(6px); transition: transform 420ms; }
+
+
+
+
